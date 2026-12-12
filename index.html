@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Hiresh Jakkala Bhaskar — Senior Full Stack Engineer. Java, Spring Boot, Angular, VoIP/SIP. Relocating to Hyderabad, India; available to join from January 2027." />
+    <link rel="icon" href="data:," />
+    <title>Hiresh Jakkala Bhaskar — Senior Full Stack Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f8fa;
+        --surface: #ffffff;
+        --surface-2: #eef3f6;
+        --ink: #10202b;
+        --muted: #46596a;
+        --line: #d7e1e9;
+        --accent: #0b6e7d;
+        --accent-strong: #084f5b;
+        --accent-soft: #e0f0f2;
+        --amber: #b45309;
+        --amber-soft: #fdf0e0;
+        --hero-bg: #0c2531;
+        --hero-ink: #f2f7f9;
+        --hero-muted: #b9ccd6;
+        --hero-line: rgba(185, 204, 214, 0.28);
+        --chip-bg: #eef3f6;
+        --focus: #d97706;
+        --shadow: 0 18px 44px rgba(12, 37, 49, 0.10);
+        --radius: 18px;
+        --max: 1120px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a141b;
+          --surface: #101e28;
+          --surface-2: #162834;
+          --ink: #e8f0f4;
+          --muted: #a7bcc9;
+          --line: #263d4c;
+          --accent: #3db8c9;
+          --accent-strong: #7fd3e0;
+          --accent-soft: #12323c;
+          --amber: #f0a24a;
+          --amber-soft: #33240f;
+          --hero-bg: #081a23;
+          --hero-ink: #f2f7f9;
+          --hero-muted: #b9ccd6;
+          --hero-line: rgba(185, 204, 214, 0.28);
+          --chip-bg: #162834;
+          --focus: #f0a24a;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: var(--accent-strong); }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .skip-link {
+        position: absolute; left: 16px; top: -60px; z-index: 100;
+        background: var(--surface); color: var(--ink);
+        padding: 10px 16px; border-radius: 8px; font-weight: 600;
+        transition: top 0.15s ease;
+      }
+      .skip-link:focus { top: 12px; }
+      .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+
+      /* ---------- Nav ---------- */
+      .site-nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-nav .wrap {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; min-height: 58px;
+      }
+      .nav-name {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px;
+        color: var(--ink); text-decoration: none; white-space: nowrap;
+        display: inline-flex; align-items: center; min-height: 40px;
+      }
+      .nav-name .dot { color: var(--accent); }
+      .nav-links { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-links a {
+        color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;
+        padding: 8px 12px; border-radius: 999px; min-height: 40px;
+        display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+      .nav-links a[aria-current="true"] { color: var(--accent-strong); background: var(--accent-soft); }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(720px 420px at 88% -10%, rgba(61, 184, 201, 0.20), transparent 65%),
+          radial-gradient(560px 380px at -8% 110%, rgba(217, 119, 6, 0.14), transparent 65%),
+          var(--hero-bg);
+        color: var(--hero-ink);
+      }
+      .hero .wrap {
+        display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+        gap: 48px; padding: 72px 0 64px; align-items: center;
+      }
+      .hero-status {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 500;
+        color: var(--hero-ink);
+        border: 1px solid var(--hero-line); border-radius: 999px;
+        padding: 7px 14px; margin: 0 0 26px;
+      }
+      .hero-status .pulse {
+        width: 9px; height: 9px; border-radius: 50%; background: #34d399; flex: none;
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+        animation: pulse 2.4s ease-out infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+        70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+      }
+      .hero h1 {
+        font-size: clamp(38px, 6vw, 62px); line-height: 1.05; letter-spacing: -0.02em;
+        margin: 0 0 14px; font-weight: 700; text-wrap: balance;
+      }
+      .hero-role {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: clamp(15px, 2.4vw, 19px); font-weight: 500;
+        color: #7fd3e0; margin: 0 0 22px; line-height: 1.5;
+      }
+      .hero-lede { font-size: clamp(17px, 2.4vw, 20px); color: var(--hero-muted); margin: 0 0 18px; max-width: 38em; }
+      .hero-relocate { font-size: 17px; font-weight: 600; color: var(--hero-ink); margin: 0 0 34px; }
+      .hero-relocate .pin { color: #f0a24a; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 48px; padding: 11px 22px; border-radius: 999px;
+        font-weight: 600; font-size: 16px; text-decoration: none;
+        border: 1.5px solid transparent; cursor: pointer;
+        font-family: inherit;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .btn-primary { background: #f0a24a; color: #231303; }
+      .btn-primary:hover { background: #f7b36a; }
+      .btn-ghost { border-color: var(--hero-line); color: var(--hero-ink); background: transparent; }
+      .btn-ghost:hover { border-color: var(--hero-muted); background: rgba(255,255,255,0.06); }
+      .btn:active { transform: translateY(1px); }
+
+      .hero-card {
+        border: 1px solid var(--hero-line); border-radius: var(--radius);
+        padding: 26px 26px 10px; background: rgba(255, 255, 255, 0.04);
+      }
+      .hero-card h2 {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--hero-muted);
+        margin: 0 0 18px;
+      }
+      .hero-card dl { margin: 0; }
+      .hero-card .row {
+        display: grid; grid-template-columns: 108px 1fr; gap: 14px;
+        padding: 13px 0; border-top: 1px solid var(--hero-line);
+      }
+      .hero-card dt {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 500;
+        color: #7fd3e0; padding-top: 3px;
+      }
+      .hero-card dd { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--hero-ink); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 72px 0 8px; scroll-margin-top: 74px; }
+      .section-head { max-width: 44em; margin-bottom: 36px; }
+      .section-head .kicker {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+        margin: 0 0 10px;
+      }
+      .section-head h2 {
+        font-size: clamp(28px, 4.4vw, 40px); line-height: 1.15; letter-spacing: -0.015em;
+        margin: 0 0 12px; text-wrap: balance;
+      }
+      .section-head p { color: var(--muted); margin: 0; font-size: 17.5px; }
+
+      /* Impact */
+      .impact { padding-top: 56px; }
+      .impact-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+        list-style: none; margin: 0; padding: 0;
+      }
+      .impact-grid li {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 24px 24px 20px;
+        box-shadow: var(--shadow);
+      }
+      .impact-num {
+        display: block; font-family: "IBM Plex Mono", monospace;
+        font-size: clamp(28px, 4vw, 38px); font-weight: 600; letter-spacing: -0.02em;
+        color: var(--accent-strong); line-height: 1.1; margin-bottom: 8px;
+      }
+      .impact-label { color: var(--muted); font-size: 15.5px; line-height: 1.55; display: block; }
+
+      /* Case studies */
+      .case {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow);
+        padding: clamp(26px, 4.5vw, 44px); margin-bottom: 24px;
+      }
+      .case-top { display: flex; gap: 20px; align-items: baseline; margin-bottom: 8px; flex-wrap: wrap; }
+      .case-num {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px;
+        color: var(--amber); background: var(--amber-soft);
+        border-radius: 999px; padding: 4px 13px; flex: none;
+      }
+      .case h3 { font-size: clamp(23px, 3.6vw, 31px); line-height: 1.2; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+      .case-tag { color: var(--muted); font-size: 16.5px; margin: 6px 0 28px; max-width: 46em; }
+      .case-cols { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 32px; }
+      .case-cols h4 {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+        margin: 0 0 10px;
+      }
+      .case-cols p { margin: 0; font-size: 16px; color: var(--ink); }
+      .case-cols .outcome p { font-weight: 550; }
+      .stack { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 30px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); }
+      .stack li {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 500;
+        background: var(--chip-bg); color: var(--muted);
+        border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px;
+      }
+
+      /* Portico */
+      .portico {
+        background: var(--hero-bg); color: var(--hero-ink);
+        border-radius: calc(var(--radius) + 6px);
+        padding: clamp(28px, 5vw, 48px); margin-bottom: 24px;
+      }
+      .portico .kicker {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: #7fd3e0; margin: 0 0 10px;
+      }
+      .portico h3 { font-size: clamp(24px, 3.8vw, 34px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.01em; text-wrap: balance; }
+      .portico p { color: var(--hero-muted); max-width: 46em; margin: 0 0 16px; font-size: 17px; }
+      .portico p strong { color: var(--hero-ink); }
+      .flow {
+        display: flex; align-items: stretch; gap: 0; flex-wrap: wrap;
+        margin: 34px 0 8px;
+      }
+      .flow-box {
+        flex: 1 1 150px; border: 1.5px solid var(--hero-line); border-radius: 14px;
+        padding: 16px 18px; background: rgba(255,255,255,0.04); text-align: center;
+      }
+      .flow-box .flow-title { font-weight: 600; font-size: 16px; display: block; line-height: 1.35; }
+      .flow-box .flow-sub { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--hero-muted); display: block; margin-top: 5px; line-height: 1.5; }
+      .flow-box.highlight { border-color: #3db8c9; background: rgba(61, 184, 201, 0.12); }
+      .flow-box.state { border-color: #f0a24a; background: rgba(240, 162, 74, 0.10); }
+      .flow-arrow {
+        align-self: center; padding: 0 10px; color: #7fd3e0;
+        font-size: 22px; line-height: 1; flex: none;
+      }
+      .flow-note { font-size: 14.5px; color: var(--hero-muted); margin-top: 14px; }
+      .flow-note s { color: #e8a0a0; }
+
+      /* Skills */
+      .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .skill-group {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 24px 26px;
+      }
+      .skill-group h3 {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent);
+        margin: 0 0 14px;
+      }
+      .skill-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+      .skill-group li {
+        font-size: 15px; font-weight: 500; background: var(--chip-bg);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+      }
+
+      /* Experience */
+      .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+      .timeline::before {
+        content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px;
+        width: 2px; background: var(--line); border-radius: 2px;
+      }
+      .timeline li { position: relative; padding: 0 0 34px 44px; }
+      .timeline li:last-child { padding-bottom: 6px; }
+      .timeline li::before {
+        content: ""; position: absolute; left: 0; top: 7px;
+        width: 16px; height: 16px; border-radius: 50%;
+        background: var(--bg); border: 3.5px solid var(--accent);
+      }
+      .timeline .when {
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 500;
+        color: var(--amber); display: block; margin-bottom: 3px;
+      }
+      .timeline h3 { font-size: 20px; margin: 0 0 4px; line-height: 1.35; }
+      .timeline h3 .org { color: var(--muted); font-weight: 500; }
+      .timeline p { margin: 0; color: var(--muted); font-size: 16px; max-width: 44em; }
+
+      /* Education + contact */
+      .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .edu-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px 28px;
+      }
+      .edu-card .degree {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+        display: block; margin-bottom: 10px;
+      }
+      .edu-card h3 { font-size: 20px; line-height: 1.4; margin: 0 0 6px; }
+      .edu-card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+      .contact { padding-bottom: 84px; }
+      .contact-card {
+        background:
+          radial-gradient(620px 340px at 90% -20%, rgba(61, 184, 201, 0.22), transparent 65%),
+          var(--hero-bg);
+        color: var(--hero-ink); border-radius: calc(var(--radius) + 6px);
+        padding: clamp(32px, 5.5vw, 56px); text-align: center;
+      }
+      .contact-card h2 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.015em; text-wrap: balance; }
+      .contact-card p { color: var(--hero-muted); max-width: 36em; margin: 0 auto 32px; font-size: 17.5px; }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      .copy-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+      .copy-email {
+        font-family: "IBM Plex Mono", monospace; font-size: 15px; color: var(--hero-ink);
+        background: rgba(255,255,255,0.06); border: 1px solid var(--hero-line);
+        border-radius: 999px; padding: 10px 18px; min-height: 44px;
+      }
+      .copy-btn {
+        font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+        color: #231303; background: #f0a24a; border: none; border-radius: 999px;
+        padding: 10px 20px; min-height: 44px;
+      }
+      .copy-btn:hover { background: #f7b36a; }
+      .copy-status { font-size: 14.5px; color: #7fd3e0; min-height: 22px; margin: 12px 0 0; }
+
+      footer {
+        border-top: 1px solid var(--line); padding: 28px 0 40px;
+        color: var(--muted); font-size: 14.5px;
+      }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
+      footer p { margin: 0; }
+      footer a { color: var(--muted); display: inline-flex; align-items: center; min-height: 36px; }
+
+      /* Content is always visible — no reveal hiding, so the page reads
+         correctly in print, screenshots, and without JavaScript. */
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding: 52px 0 52px; }
+        .case-cols { grid-template-columns: 1fr; gap: 22px; }
+        .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 640px) {
+        body { font-size: 16.5px; }
+        .wrap { width: calc(100% - 32px); }
+        section { padding-top: 54px; }
+        .nav-name { display: none; }
+        .site-nav .wrap { justify-content: center; }
+        .nav-links a { padding: 8px 10px; font-size: 14.5px; }
+        .impact-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+        .impact-grid li { padding: 18px 18px 16px; }
+        .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+        .flow { flex-direction: column; }
+        .flow-arrow { transform: rotate(90deg); padding: 8px 0; align-self: center; }
+        .hero-card .row { grid-template-columns: 92px 1fr; }
+        .btn { flex: 1 1 auto; justify-content: center; }
+      }
+      @media (max-width: 420px) {
+        .impact-grid { grid-template-columns: 1fr; }
+      }
+
+      @media print {
+        .site-nav, .hero-actions, .copy-row, .copy-status { display: none !important; }
+        body { background: #fff; color: #000; font-size: 12pt; }
+        .hero, .portico, .contact-card { background: #fff; color: #000; border: 1px solid #999; }
+        .hero-lede, .hero-muted, .portico p, .contact-card p { color: #222; }
+        .case, .impact-grid li, .skill-group, .edu-card { box-shadow: none; break-inside: avoid; }
+        section { padding-top: 32px; }
+        a { color: #000; text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-nav">
+      <nav class="wrap" aria-label="Page sections">
+        <a class="nav-name" href="#top">hiresh<span class="dot">.</span>jakkala</a>
+        <div class="nav-links">
+          <a href="#impact">Impact</a>
+          <a href="#work">Work</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <div class="hero" id="top">
+        <div class="wrap">
+          <div>
+            <p class="hero-status"><span class="pulse" aria-hidden="true"></span>Available to join from January 2027</p>
+            <h1>Hiresh Jakkala Bhaskar</h1>
+            <p class="hero-role">Senior Full Stack Engineer — Java · Spring Boot · Angular · VoIP/SIP</p>
+            <p class="hero-lede">10+ years building enterprise web and voice platforms: compliance systems for 200+ agents, a carrier-scale migration to a software-defined SIP stack, and Kafka-based IVR microservices on Kubernetes.</p>
+            <p class="hero-relocate"><span class="pin" aria-hidden="true">●</span> Permanently relocating to Hyderabad, India — available to join from January 2027.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://linkedin.com/in/hiresh-jakkala-bhaskar-472042116" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/Hiresh12" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 1.33.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/></svg>
+                GitHub
+              </a>
+              <a class="btn btn-ghost" href="mailto:bashiresh@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                Email
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="At a glance">
+            <h2>At a glance</h2>
+            <dl>
+              <div class="row"><dt>Focus</dt><dd>Enterprise web platforms &amp; real-time voice (SIP/VoIP)</dd></div>
+              <div class="row"><dt>Stack</dt><dd>Java · Spring Boot · Angular · Kubernetes · Kafka</dd></div>
+              <div class="row"><dt>Now</dt><dd>Software Engineer, Full Stack — T-Mobile USA</dd></div>
+              <div class="row"><dt>Next</dt><dd>Hyderabad, India — from January 2027</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Impact -->
+      <section class="impact" id="impact" aria-labelledby="impact-h">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Impact</p>
+            <h2 id="impact-h">Production systems, measured in outcomes</h2>
+          </div>
+          <ul class="impact-grid">
+            <li class="reveal"><span class="impact-num">270K+</span><span class="impact-label">records migrated to a compliance platform</span></li>
+            <li class="reveal"><span class="impact-num">200+</span><span class="impact-label">agents served daily</span></li>
+            <li class="reveal"><span class="impact-num">2,500</span><span class="impact-label">calls/day on the OpenSIPS/RTPEngine stack</span></li>
+            <li class="reveal"><span class="impact-num">2M+</span><span class="impact-label">additional customers on the modernized IVR platform</span></li>
+            <li class="reveal"><span class="impact-num">~$100K + ~$50K</span><span class="impact-label">saved per year — ~$100K/year licensing (CCOD) and ~$50K/year hardware/licensing (VoIP migration)</span></li>
+            <li class="reveal"><span class="impact-num">~5,000</span><span class="impact-label">call takeovers/month</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section id="work" aria-labelledby="work-h">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Selected work</p>
+            <h2 id="work-h">Four production case studies</h2>
+            <p>Each one shipped, runs in production, and replaced something more expensive, more fragile, or less compliant.</p>
+          </div>
+
+          <article class="case reveal" aria-labelledby="case1-h">
+            <div class="case-top"><span class="case-num">01</span><h3 id="case1-h">CCOD: Customer Contact Online Database</h3></div>
+            <p class="case-tag">A compliance platform for customer contacts, resolution, and SLAs — built end to end and used by 200+ agents, supervisors, and compliance managers.</p>
+            <div class="case-cols">
+              <div>
+                <h4>Problem</h4>
+                <p>Customer contacts, resolution, and SLAs were tracked in a third-party app; state compliance reporting depended on it.</p>
+              </div>
+              <div>
+                <h4>Built</h4>
+                <p>Led end-to-end development — Angular UI, Spring Boot APIs, database design, Microsoft Entra SSO, role-based access, and Swagger/OpenAPI contracts. Migrated 270,000+ legacy records, partnered with the Accessibility Resource Center to ship a fully accessible (WCAG) application, and directed/reviewed 2–3 engineers across CCOD and Call Takeover. Now leading the ServiceNow integration so agents create tickets without leaving CCOD (90% manual-effort reduction targeted for year-end 2026).</p>
+              </div>
+              <div class="outcome">
+                <h4>Outcome</h4>
+                <p>200+ agents/supervisors/compliance managers, 30+ state reports monthly, ~$100K/year licensing saved.</p>
+              </div>
+            </div>
+            <ul class="stack" aria-label="CCOD stack">
+              <li>Java</li><li>Spring Boot</li><li>Spring Security (OAuth2)</li><li>Angular</li><li>TypeScript</li><li>Oracle</li><li>Entra ID</li>
+            </ul>
+          </article>
+
+          <article class="case reveal" aria-labelledby="case2-h">
+            <div class="case-top"><span class="case-num">02</span><h3 id="case2-h">TRS Modernization: software-defined SIP/VoIP</h3></div>
+            <p class="case-tag">Relay-agent voice moved off legacy hardware and telco bridges onto a software SIP stack — 2,500 calls a day, fully in software.</p>
+            <div class="case-cols">
+              <div>
+                <h4>Problem</h4>
+                <p>Legacy Pika card hardware and telco bridges carried relay-agent voice.</p>
+              </div>
+              <div>
+                <h4>Built</h4>
+                <p>Drove production rollout of OpenSIPS (SIP proxy/registrar) and RTPEngine (media relay) across multiple production servers; Phoenix ↔ SIP Sidecar integration bridging the desktop app to the Linphone SDK; routed RTP around Zscaler via a public-facing load balancer with Illumio micro-segmentation; Entra SSO and enterprise security review for go-live. RTPEngine stores call state in a local Redis that syncs with peer Redis instances, keeping media state consistent across instances.</p>
+              </div>
+              <div class="outcome">
+                <h4>Outcome</h4>
+                <p>2,500 calls/day fully in software; ~$50K/year hardware and licensing eliminated.</p>
+              </div>
+            </div>
+            <ul class="stack" aria-label="TRS Modernization stack">
+              <li>OpenSIPS</li><li>RTPEngine</li><li>Linphone SDK</li><li>SIP/RTP</li><li>Java</li><li>C++</li><li>REST</li><li>Redis</li>
+            </ul>
+          </article>
+
+          <article class="case reveal" aria-labelledby="case3-h">
+            <div class="case-top"><span class="case-num">03</span><h3 id="case3-h">VXIVR: IVR modernization on Kubernetes + Kafka</h3></div>
+            <p class="case-tag">IVR flow and API microservices on Kubernetes, with event-driven call tracking for analytics and troubleshooting.</p>
+            <div class="case-cols">
+              <div>
+                <h4>Problem</h4>
+                <p>The IVR platform had to scale for 2M+ additional customers after the merger.</p>
+              </div>
+              <div>
+                <h4>Built</h4>
+                <p>Spring Boot flow/API microservices on Kubernetes — personally 7+ flow and 5+ API services on a 15+ flow / 20+ API platform — plus a reusable Kafka event-publishing library and the action-tracker consumer that processes call events from 30+ producer services for analytics and troubleshooting. Automated sanity suites across 35+ microservices. Redis holds call state and cached API responses, and auth tokens are stored in Redis so the microservices share them.</p>
+              </div>
+              <div class="outcome">
+                <h4>Outcome</h4>
+                <p>Platform supporting 2M+ additional customers with event-driven call tracking.</p>
+              </div>
+            </div>
+            <ul class="stack" aria-label="VXIVR stack">
+              <li>Java</li><li>Spring Boot</li><li>Kafka</li><li>Kubernetes</li><li>Docker</li><li>Redis</li><li>GitLab CI/CD</li>
+            </ul>
+          </article>
+
+          <article class="case reveal" aria-labelledby="case4-h">
+            <div class="case-top"><span class="case-num">04</span><h3 id="case4-h">Pause &amp; Resume: PCI-safe call recording</h3></div>
+            <p class="case-tag">A small service that closed a critical compliance gap across 13+ agent applications and the IVR platform.</p>
+            <div class="case-cols">
+              <div>
+                <h4>Problem</h4>
+                <p>Verint recording captured sensitive payment data during calls — a critical PCI gap.</p>
+              </div>
+              <div>
+                <h4>Built</h4>
+                <p>A Spring Boot REST service (xAPI) that pauses/resumes recording around sensitive-data collection, integrated from IVR flows, with Redis agent-state caching refreshed on a 30-minute cycle for low-latency lookups.</p>
+              </div>
+              <div class="outcome">
+                <h4>Outcome</h4>
+                <p>Integrated by 13+ CARE agent applications plus the IVR platform; sensitive data no longer recorded.</p>
+              </div>
+            </div>
+            <ul class="stack" aria-label="Pause and Resume stack">
+              <li>Java</li><li>Spring Boot</li><li>Kubernetes</li><li>Redis</li><li>Verint</li>
+            </ul>
+          </article>
+
+          <!-- Portico design note -->
+          <article class="portico reveal" aria-labelledby="portico-h">
+            <p class="kicker">Design note</p>
+            <h3 id="portico-h">Portico: catching the state-loss gap before production did</h3>
+            <p>Portico is a message-delivery broker between a web app and an agent desktop — it initiates calls, marks agents busy, and relays text between the parties by call ID.</p>
+            <p>The first design kept call state in an <strong>in-app HashMap</strong>. Reviewing it, I caught the gap: an app crash or restart would lose every live call’s state. I moved state to <strong>Redis with a ~6-hour TTL</strong> — calls run up to ~4 hours — making the broker <strong>stateless</strong> and safe to restart or scale.</p>
+            <div class="flow" role="img" aria-label="Diagram: the web app sends messages through Portico, the stateless broker, to the agent desktop. Call state lives in Redis with a roughly six-hour TTL instead of an in-app HashMap.">
+              <div class="flow-box"><span class="flow-title">Web app</span><span class="flow-sub">initiates calls</span></div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-box highlight"><span class="flow-title">Portico</span><span class="flow-sub">stateless broker · relays by call ID</span></div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-box"><span class="flow-title">Agent desktop</span><span class="flow-sub">marked busy · receives text</span></div>
+              <span class="flow-arrow" aria-hidden="true">⇄</span>
+              <div class="flow-box state"><span class="flow-title">Redis</span><span class="flow-sub">call state · ~6-hour TTL</span></div>
+            </div>
+            <p class="flow-note">Before: state in an <s>in-app HashMap</s> — lost on crash/restart. After: state in Redis, broker stateless.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" aria-labelledby="skills-h">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Skills</p>
+            <h2 id="skills-h">What I build with</h2>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-group reveal">
+              <h3>Backend</h3>
+              <ul><li>Java</li><li>Spring Boot</li><li>Spring Security (OAuth2)</li><li>Spring Data JPA</li><li>Hibernate</li><li>REST/OpenAPI</li><li>Node.js</li></ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Frontend</h3>
+              <ul><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML5/CSS3</li><li>WCAG accessibility</li></ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Voice / Real-time</h3>
+              <ul><li>SIP</li><li>OpenSIPS</li><li>RTPEngine</li><li>Linphone SDK</li><li>VoiceXML/GRXML</li><li>Avaya</li><li>Nuance</li></ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Platform</h3>
+              <ul><li>Kubernetes</li><li>Docker</li><li>Kafka</li><li>Redis</li><li>GitLab CI/CD</li><li>HashiCorp Vault</li><li>Entra ID</li></ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Data</h3>
+              <ul><li>Oracle</li><li>MS SQL Server</li><li>MySQL</li><li>MongoDB</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" aria-labelledby="experience-h">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Experience</p>
+            <h2 id="experience-h">Where I’ve worked</h2>
+          </div>
+          <ol class="timeline">
+            <li class="reveal">
+              <span class="when">Sep 2021 – Jan 2027 (planned end)</span>
+              <h3>Software Engineer, Full Stack <span class="org">— T-Mobile USA</span></h3>
+              <p>Compliance platforms, software-defined SIP/VoIP, and IVR microservices — the case studies above.</p>
+            </li>
+            <li class="reveal">
+              <span class="when">Dec 2019 – Sep 2021</span>
+              <h3>Associate Software Engineer <span class="org">— T-Mobile USA</span></h3>
+            </li>
+            <li class="reveal">
+              <span class="when">May – Nov 2019</span>
+              <h3>Application Developer Intern <span class="org">— Sprint</span></h3>
+            </li>
+            <li class="reveal">
+              <span class="when">Aug 2015 – Jun 2018</span>
+              <h3>Programmer Analyst <span class="org">— Cognizant, Chennai</span></h3>
+              <p>PBM platform work.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education" aria-labelledby="education-h">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Education</p>
+            <h2 id="education-h">Education</h2>
+          </div>
+          <div class="edu-grid">
+            <div class="edu-card reveal">
+              <span class="degree">M.S. Computer Science</span>
+              <h3>University of Missouri–Kansas City</h3>
+              <p>GPA 3.9</p>
+            </div>
+            <div class="edu-card reveal">
+              <span class="degree">B.E. Computer Science &amp; Engineering</span>
+              <h3>R.M.D. Engineering College, Anna University</h3>
+              <p>India</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact" id="contact" aria-labelledby="contact-h">
+        <div class="wrap">
+          <div class="contact-card reveal">
+            <h2 id="contact-h">Let’s talk about your team’s next platform</h2>
+            <p>Permanently relocating to Hyderabad, India — available to join from January 2027. The fastest way to reach me is email or LinkedIn.</p>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:bashiresh@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                Email me
+              </a>
+              <a class="btn btn-ghost" href="https://linkedin.com/in/hiresh-jakkala-bhaskar-472042116" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn btn-ghost" href="https://github.com/Hiresh12" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="copy-row">
+              <span class="copy-email" id="email-text">bashiresh@gmail.com</span>
+              <button class="copy-btn" type="button" id="copy-email-btn">Copy email</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>Hiresh Jakkala Bhaskar — Senior Full Stack Engineer</p>
+        <p>
+          <a href="mailto:bashiresh@gmail.com">bashiresh@gmail.com</a> ·
+          <a href="https://linkedin.com/in/hiresh-jakkala-bhaskar-472042116" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="https://github.com/Hiresh12" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Copy email with in-page feedback (no alert in sandboxed frames).
+        var btn = document.getElementById('copy-email-btn');
+        var status = document.getElementById('copy-status');
+        var email = 'bashiresh@gmail.com';
+        if (btn) {
+          btn.addEventListener('click', function () {
+            function done(ok) {
+              status.textContent = ok ? 'Email copied — ' + email : 'Copy didn’t work here — the address is ' + email;
+              btn.textContent = ok ? 'Copied ✓' : 'Copy email';
+              setTimeout(function () { btn.textContent = 'Copy email'; }, 2600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = email;
+              ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              var ok = false;
+              try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+              document.body.removeChild(ta);
+              done(ok);
+            }
+          });
+        }
+
+        // Scrollspy for the section nav.
+        var navLinks = {};
+        document.querySelectorAll('.nav-links a').forEach(function (a) {
+          navLinks[a.getAttribute('href').slice(1)] = a;
+        });
+        if ('IntersectionObserver' in window) {
+          var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && navLinks[entry.target.id]) {
+                Object.keys(navLinks).forEach(function (k) { navLinks[k].removeAttribute('aria-current'); });
+                navLinks[entry.target.id].setAttribute('aria-current', 'true');
+              }
+            });
+          }, { rootMargin: '-30% 0px -60% 0px' });
+          ['impact', 'work', 'skills', 'experience', 'contact'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) spy.observe(el);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
